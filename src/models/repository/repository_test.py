@@ -90,6 +90,7 @@ def test_select_many_with_or_filter():
         print(doc)
         print()
 
+@pytest.mark.skip(reason="interação com o banco")
 def test_select_by_object_id():
     orders_repository = OrdersRepository(conn)
     object_id = "68e6eea15cd77cf49aa2620a"
@@ -97,3 +98,36 @@ def test_select_by_object_id():
 
     print()
     print(response)
+
+@pytest.mark.skip(reason="interação com o banco")
+def test_edit_registry():
+    orders_repository = OrdersRepository(conn)
+    object_id = "68e6eea15cd77cf49aa2620a"
+    new_data = { "items.refrigerante.quantidade": 5 } 
+
+    orders_repository.edit_registry(object_id, new_data)
+
+@pytest.mark.skip(reason="interação com o banco")
+def test_edit_many_registry():
+    orders_repository = OrdersRepository(conn)
+    orders_repository.edit_many_registries()
+
+@pytest.mark.skip(reason="interação com o banco")
+def test_edit_registry_with_increment():
+    orders_repository = OrdersRepository(conn)
+    object_id = "68e6eea15cd77cf49aa2620a"
+    new_data = { "items.refrigerante.quantidade": 500 } 
+
+    orders_repository.edit_registry_with_increment(object_id, new_data)
+
+@pytest.mark.skip(reason="interação com o banco")
+def test_delete_registry():
+    orders_repository = OrdersRepository(conn)
+    object_id = "68e6eea15cd77cf49aa2620a"
+    
+    orders_repository.delete_registry(object_id)
+
+@pytest.mark.skip(reason="interação com o banco")
+def test_delete_many_registries():
+    orders_repository = OrdersRepository(conn)
+    orders_repository.delete_many_registries()

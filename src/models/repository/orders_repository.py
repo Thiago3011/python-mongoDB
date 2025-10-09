@@ -39,3 +39,32 @@ class OrdersRepository:
         collection = self.__db_connection.get_collection(self.__collection_name)
         data = collection.find_one({ "_id": ObjectId(object_id) })
         return data
+    
+    def edit_registry(self, object_id: str, new_data: dict) -> None:
+        collection = self.__db_connection.get_collection(self.__collection_name)
+        collection.update_one(
+            { "_id": ObjectId(object_id) },
+            { "$set":  new_data  }
+        )
+
+    def edit_many_registries(self) -> None:
+        collection = self.__db_connection.get_collection(self.__collection_name)
+        collection.update_many(
+            { "items.refrigerante": {"$exists": True}},
+            { "$set":  {"items.refrigerante.quantidade": 200}  }
+        )
+
+    def edit_registry_with_increment(self, object_id: str, new_data: dict) -> None:
+        collection = self.__db_connection.get_collection(self.__collection_name)
+        collection.update_one(
+            { "_id": ObjectId(object_id) },
+            { "$inc":  new_data  }
+        )
+
+    def delete_registry(self, registry_id: str) -> None:
+        collection = self.__db_connection.get_collection(self.__collection_name)
+        collection.delete_one({"_id": ObjectId(registry_id)})
+
+    def delete_many_registries(self) -> None:
+        collection = self.__db_connection.get_collection(self.__collection_name)
+        collection.delete_many({ "items.refrigerante": {"$exists": True}})
