@@ -21,7 +21,7 @@ class RegistryFinder:
         if not order: raise HttpNotFoundError("Order not found")
         return order
     
-    def __format_response(self, order: dict) -> dict:
+    def __format_response(self, order: dict) -> HttpResponse:
         return HttpResponse(body={
             "data": {
                 "count": 1,
